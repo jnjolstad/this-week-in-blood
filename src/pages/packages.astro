@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const packages = [
+  {
+    name: "payforge",
+    href: "https://github.com/jnjolstad/payforge",
+    summary: "Stripe client for Blood.",
+  },
+  {
+    name: "flakecraft",
+    href: "https://github.com/jnjolstad/flakecraft",
+    summary: "Nix flake for the Blood toolchain.",
+  },
+  {
+    name: "skillmatch",
+    href: "https://github.com/jnjolstad/skillmatch",
+    summary: "Keep coding-agent skills in sync with a pinned Blood compiler.",
+  },
+  {
+    name: "setup-blood",
+    href: "https://github.com/jnjolstad/setup-blood",
+    summary: "GitHub Action that installs a pinned, checksum-verified Blood compiler.",
+  },
+];
+---
+
+<BaseLayout
+  title="Packages"
+  description="Community packages for the Blood programming language, starting with independent tools from Njølstad Digital."
+  path="/packages/"
+>
+  <article class="article">
+    <h1>Packages</h1>
+    <div class="prose">
+      <p>
+        A short list of community packages for Blood. These projects are
+        independent and unofficial.
+      </p>
+    </div>
+    <ul class="package-list">
+      {
+        packages.map((pkg) => (
+          <li>
+            <a href={pkg.href}>{pkg.name}</a>
+            <p>{pkg.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+</BaseLayout>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="This Week in Blood">
+  <rect width="32" height="32" rx="6" fill="#16343c"/>
+  <rect x="6" y="7" width="20" height="18" rx="2" fill="none" stroke="#d7ece8" stroke-width="1.6"/>
+  <path d="M6 12h20" stroke="#d7ece8" stroke-width="1.6"/>
+  <circle cx="11" cy="9.5" r="1" fill="#7ec8b8"/>
+  <circle cx="21" cy="9.5" r="1" fill="#7ec8b8"/>
+  <path d="M10 16h12M10 19.5h8" stroke="#7ec8b8" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

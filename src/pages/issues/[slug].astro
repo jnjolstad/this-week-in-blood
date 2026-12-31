@@ -1,0 +1,42 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  formatIssueDate,
+  getIssuesNewestFirst,
+  issuePath,
+  issueSlug,
+} from "../../lib/issues";
+
+export async function getStaticPaths() {
+  const issues = await getIssuesNewestFirst();
+  return issues.map((issue) => ({
+    params: { slug: issueSlug(issue) },
+    props: { issue },
+  }));
+}
+
+const { issue } = Astro.props;
+const { Content } = await render(issue);
+---
+
+<BaseLayout
+  title={issue.data.title}
+  description={issue.data.description}
+  path={issuePath(issue)}
+  type="article"
+>
+  <article class="article">
+    <header class="article-header">
+      <p class="meta">
+        Issue {issue.data.issue} · {issue.data.period} ·{" "}
+        <time datetime={issue.data.pubDate.toISOString()}>
+          {formatIssueDate(issue.data.pubDate)}
+        </time>
+      </p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
