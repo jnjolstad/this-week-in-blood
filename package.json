@@ -1,0 +1,30 @@
+{
+  "name": "this-week-in-blood",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "This Week in Blood: an independent weekly roundup of the Blood programming language.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:links": "node scripts/check-internal-links.mjs",
+    "generate:og": "node scripts/generate-og.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/jetbrains-mono": "^6.0.2",
+    "@fontsource/source-sans-3": "^6.0.2",
+    "@fontsource/source-serif-4": "^6.0.3",
+    "astro": "^7.5.8"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

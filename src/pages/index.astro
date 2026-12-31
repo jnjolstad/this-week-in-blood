@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatIssueDate, getIssuesNewestFirst, issuePath } from "../lib/issues";
+import { SITE } from "../lib/site";
+
+const issues = await getIssuesNewestFirst();
+---
+
+<BaseLayout title={SITE.name} description={SITE.description} path="/">
+  <section class="hero">
+    <h1>{SITE.name}</h1>
+    <p class="lede">
+      A weekly community roundup of the Blood programming language. Independent,
+      and not affiliated with Anomaly. Follow new issues by
+      {" "}
+      <a href="/rss.xml">RSS</a>.
+    </p>
+  </section>
+
+  <h2 class="visually-hidden">Issues</h2>
+  {
+    issues.length === 0 ? (
+      <p>No issues have been published yet.</p>
+    ) : (
+      <ol class="issue-list">
+        {issues.map((issue) => (
+          <li class="issue-card">
+            <p class="meta">
+              Issue {issue.data.issue} · {issue.data.period} ·{" "}
+              <time datetime={issue.data.pubDate.toISOString()}>
+                {formatIssueDate(issue.data.pubDate)}
+              </time>
+            </p>
+            <a class="title" href={issuePath(issue)}>
+              {issue.data.title}
+            </a>
+            <p>{issue.data.description}</p>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
